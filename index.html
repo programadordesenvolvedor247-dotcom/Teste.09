@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Surpresa</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: black;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 20px;
+}
+
+/* Linha Netflix */
+.row {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+}
+
+/* Card */
+.card {
+  width: 130px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.card img {
+  width: 130px;
+  height: 195px;
+  object-fit: cover;
+  display: block;
+  border-radius: 6px;
+}
+
+/* Nome */
+.video-title {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* Player */
+#playerContainer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  background: black;
+  z-index: 999;
+}
+
+#videoPlayer {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: black;
+}
+
+/* Fechar */
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 35px;
+  color: white;
+  cursor: pointer;
+  z-index: 1000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LINHA DE VÍDEOS (NETFLIX STYLE) -->
+<div class="row">
+
+  <!-- VÍDEO 1 -->
+  <div class="card" onclick="playVideo('video.mp4')">
+    <img src="https://i.im.ge/2026/01/15/G9kMO4.Screenshot-20260114-190209-Files-do-Google-2.md.jpeg" alt="Surpresa">
+    <div class="video-title">Surpresa</div>
+  </div>
+
+<!-- VÍDEO 2 -->
+<div class="card" onclick="playVideo('Ela Apostou E PERDEU.mp4')">
+  <img src="https://i.im.ge/2026/01/15/G9zy5c.Screenshot-20260114-192105-Files-do-Google-1.md.jpeg" alt="Outro vídeo">
+  <div class="video-title">Outro Vídeo</div>
+</div>
+
+<!-- PLAYER -->
+<div id="playerContainer">
+  <span class="close" onclick="closeVideo()">×</span>
+  <video
+    id="videoPlayer"
+    controls
+    playsinline>
+  </video>
+</div>
+
+<script>
+const container = document.getElementById("playerContainer");
+const video = document.getElementById("videoPlayer");
+const closeBtn = document.querySelector(".close");
+
+function playVideo(src) {
+  video.src = src;
+  container.style.display = "block";
+  video.play();
+
+  if (video.requestFullscreen) {
+    video.requestFullscreen();
+  } else if (video.webkitEnterFullscreen) {
+    video.webkitEnterFullscreen();
+  }
+}
+
+document.addEventListener("fullscreenchange", () => {
+  if (document.fullscreenElement) {
+    closeBtn.style.display = "none";
+  } else {
+    closeBtn.style.display = "block";
+    container.style.display = "none";
+    video.pause();
+  }
+});
+
+function closeVideo() {
+  video.pause();
+  video.currentTime = 0;
+  video.src = "";
+  container.style.display = "none";
+
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  }
+}
+</script>
+
+</body>
+</html>
